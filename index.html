@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>TCK 158 Ayrımsız Çözüm Platformu</title>
+    <style>
+        :root {
+            --bg-dark-gray: #0f0f0f; 
+            --card-gray: #1a1a1a; 
+            --primary-color: #3b82f6; 
+            --target-color: #10b981; 
+            --text-gray: #a1a1aa; 
+        }
+        body {
+            margin: 0; font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark-gray); color: #fff;
+            height: 100vh; display: flex; justify-content: center; align-items: center; padding: 10px;
+            box-sizing: border-box; overflow: hidden;
+        }
+        .container {
+            width: 100%; max-width: 450px; background: var(--card-gray);
+            padding: 20px; border-radius: 30px; border: 1px solid #262626;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9); text-align: center;
+            box-sizing: border-box; position: relative;
+            display: flex; flex-direction: column; 
+            height: 95vh; 
+            justify-content: flex-start;
+        }
+        .container.narrow { max-width: 450px; height: 95vh; }
+        .logo-area { width: 160px; height: 160px; background: transparent; margin: 40px auto 20px auto; display: flex; justify-content: center; align-items: center; flex-shrink: 0; border: none; }
+        .logo-area img { width: 100%; height: 100%; object-fit: contain; }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 20px; }
+        button { width: 100%; padding: 15px; border: none; border-radius: 15px; font-size: 15px; font-weight: 700; cursor: pointer; color: #fff; transition: 0.3s; box-sizing: border-box; }
+        .btn-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); } 
+        .btn-pink { background: linear-gradient(135deg, #f43f5e, #be123c); color: #fff; box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4); }
+        .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+        .btn-outline { background: #262626; border: 1px solid #404040; color: #fff; }
+        input { width: 100%; padding: 15px; margin-bottom: 15px; background: #000; border: 1px solid #333; border-radius: 12px; color: #fff; text-align: center; font-size: 16px; box-sizing: border-box; }
+        .footer-group { margin-top: auto; padding-top: 10px; } 
+        .whatsapp-section { padding-top: 5px; }
+        .whatsapp-section img { width: 35px; height: 35px; margin-bottom: 2px; }
+        .whatsapp-section p { color: var(--target-color); font-size: 11px; font-weight: bold; margin: 0; }
+        .platform-footer { margin-top: 10px; }
+        .footer-title { font-size: 11px; font-weight: 800; color: var(--text-gray); letter-spacing: 1px; }
+        .footer-hashtag { font-size: 13px; font-weight: 700; color: var(--primary-color); margin-top: 2px; }
+        .admin-scroll { flex: 1; margin: 10px 0; overflow-y: auto; background: #000; border-radius: 15px; border: 1px solid #333; padding: 10px; }
+        
+        .admin-box { background: #1a1a1a; padding: 15px; border-radius: 10px; border: 1px solid #333; margin-bottom: 15px; text-align: left; }
+        .admin-box h4 { margin: 0 0 10px 0; color: var(--primary-color); font-size: 14px; display: flex; justify-content: space-between; align-items: center;}
+        .admin-box label { font-size: 11px; color: var(--text-gray); font-weight: bold; display: block; margin-bottom: 3px; }
+        .admin-box input[type="text"], .admin-box textarea { width: 100%; padding: 8px; font-size: 12px; border-radius: 6px; text-align: left; background: #0a0a0a; border: 1px solid #444; color: #fff; margin-bottom: 10px; font-family: sans-serif; resize: vertical;}
+        .admin-box textarea { min-height: 50px; }
+        .toggle-label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; cursor: pointer; background: #262626; padding: 5px 10px; border-radius: 5px;}
+        .toggle-label input { width: auto; margin: 0; }
+        
+        .hidden { display: none !important; }
+        
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #444; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="mainMenu" class="container">
+    <div class="content-top">
+        <div class="logo-area">
+            <img src="https://cdn.phototourl.com/free/2026-07-20-37d8fb6f-eca4-4c0d-9c87-cf84bdd546ae.jpg" alt="Logo">
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn-blue" onclick="showScreen('loginScreen')">SİSTEME GİRİŞ YAP</button>
+            <button class="btn-outline" onclick="showScreen('adminAuth')">YÖNETİCİ GİRİŞİ</button>
+        </div>
+    </div>
+        
+    <div class="footer-group">
+        <div class="whatsapp-section">
+            <a href="https://chat.whatsapp.com/BZykyufHWrFHvC7nAQeSqD?mode=gi_t" target="_blank" style="text-decoration: none;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+                <p>WHATSAPP GRUBUMUZ</p>
+            </a>
+        </div>
+        <div class="platform-footer">
+            <div class="footer-title">TCK 158 AYRIMSIZ ÇÖZÜM PLATFORMU</div>
+            <div class="footer-hashtag">#AyrımsızÇözüm</div>
+        </div>
+    </div>
+</div>
+
+<div id="loginScreen" class="container hidden">
+    <div style="margin-top: 60px;">
+        <h3 style="font-size: 24px; color: var(--primary-color); margin-bottom: 10px;">ÜYE GİRİŞİ</h3>
+        <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px;">Katılım için telefon numaranızın <br><b>son 4 hanesini</b> giriniz.</p>
+        <input type="number" id="phoneInput" placeholder="0000">
+        <div style="background:#000; padding:15px; border-radius:12px; font-size:12px; margin-bottom:20px; text-align:left; border: 1px solid #333;">
+            <label style="display:flex; align-items:center; cursor:pointer;">
+                <input type="checkbox" id="terms" style="width: auto; margin-right: 10px; margin-bottom: 0;"> 
+                Bilgilerin doğruluğunu ve mesaj sorumluluğunu kabul ediyorum.
+            </label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-blue" onclick="userLogin()">GİRİŞ YAP</button>
+            <button class="btn-outline" onclick="showScreen('mainMenu')">VAZGEÇ</button>
+        </div>
+    </div>
+
+    <div class="footer-group">
+        <div class="whatsapp-section">
+            <a href="https://chat.whatsapp.com/BZykyufHWrFHvC7nAQeSqD?mode=gi_t" target="_blank" style="text-decoration: none;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+                <p>WHATSAPP GRUBUMUZ</p>
+            </a>
+        </div>
+        <div class="platform-footer">
+            <div class="footer-title">TCK 158 AYRIMSIZ ÇÖZÜM PLATFORMU</div>
+            <div class="footer-hashtag">#AyrımsızÇözüm</div>
+        </div>
+    </div>
+</div>
+
+<div id="mailPanel" class="container hidden">
+    <div style="margin-top:40px;">
+        <h3 style="color: var(--primary-color); font-size: 22px; margin-bottom: 25px;">GÖREV PANELİ</h3>
+
+        <!-- Dinamik Butonların Geleceği Kısım -->
+        <div class="btn-group" id="dynamicButtonsContainer" style="overflow-y:auto; max-height:50vh; padding-right:5px;">
+            <!-- Javascript ile burası dolacak -->
+        </div>
+        
+        <div class="btn-group" style="margin-top:30px;">
+            <button class="btn-pink" onclick="location.reload()">GÜVENLİ ÇIKIŞ</button>
+        </div>
+    </div>
+
+    <div class="footer-group">
+        <div class="platform-footer">
+            <div class="footer-title">TCK 158 AYRIMSIZ ÇÖZÜM PLATFORMU</div>
+        </div>
+    </div>
+</div>
+
+<div id="adminAuth" class="container narrow hidden">
+    <h3 style="margin-top:60px; color: var(--primary-color);">Yönetici Girişi</h3>
+    <input type="password" id="adminPass" placeholder="Şifre" style="margin-top:20px">
+    <div class="btn-group" style="margin-top:20px">
+        <button class="btn-blue" onclick="checkAdmin()">GİRİŞ</button>
+        <button class="btn-outline" onclick="showScreen('mainMenu')">İPTAL</button>
+    </div>
+</div>
+
+<div id="adminData" class="container narrow hidden">
+    <h3 style="margin: 0; color: var(--primary-color); font-size: 18px;">Ayar Paneli</h3>
+    <p style="font-size:10px; color:#aaa; margin:5px 0;">(Değişiklikler paneli kullandığınız tarayıcıya kaydedilir)</p>
+    
+    <div class="admin-scroll" id="adminFormsContainer">
+        <!-- 5 Grup için formlar Javascript ile buraya eklenecek -->
+    </div>
+    
+    <div class="btn-group">
+        <button class="btn-green" onclick="saveSettings()">AYARLARI KAYDET</button>
+        <button class="btn-outline" onclick="location.reload()">KAPAT</button>
+        <button class="btn-pink" style="margin-top:10px;" onclick="resetSettings()">VARSAYILANLARA SIFIRLA</button>
+    </div>
+</div>
+
+<script>
+    const genelKonu = "12. Yargı Paketi Kapsamındaki TCK 158 Düzenlemesinin Uygulamada Yol Açtığı Farklılıkların Giderilmesi";
+    const genelMesaj = "Sayın Yetkili,\n\n12. Yargı Paketi kapsamında TCK 158’e ilişkin yapılan düzenleme, uygulamada beklenen hukuk birliğini sağlayamamıştır. Aynı suç tipi ve benzer dosyalarda bir mahkeme uyarlama talebini kabul ederken, bir diğeri reddetmekte; benzer hukuki durumdaki kişiler hakkında farklı kararlar verilmektedir. Bu durum hukuk güvenliği ve eşitlik ilkesini zedelemektedir.\n\nSınırlı ve hâkimin takdirine bırakılan düzenlemenin yeterli olmadığı, bugün verilen farklı uyarlama kararlarıyla açıkça görülmektedir.\n\nBu nedenle;\n\n* Uyarlama yargılamalarında ülke genelinde uygulama birliğinin sağlanmasını,\n* TCK 158, TCK 142/2-e ve TCK 245 kapsamındaki ekonomik nitelikli suçlarda, mağdur zararının giderilmesini esas alan uzlaşma/helalleşme düzenlemesinin yasalaştırılmasını,\n\nsaygılarımızla arz ve talep ederiz.\n\nTCK 158 Ayrımsız Çözüm Platformu";
+
+    const varsayilanAyarlar = {
+        1: { aktif: true,  isim: "1. GRUP (HSK)", konu: genelKonu, mesaj: genelMesaj, mailler: "fuzuli.aydogdu@hsk.gov.tr, turan.kuloglu@hsk.gov.tr, emre.celik@hsk.gov.tr, selcuk.telli@hsk.gov.tr, seyfi.han@hsk.gov.tr, serdar.ates@hsk.gov.tr, havvanur.yurtsever@hsk.gov.tr, aysel.demirel@hsk.gov.tr, ibrahim.kolcu@hsk.gov.tr, omerfaruk.yildirim@hsk.gov.tr, iletisim@hsk.gov.tr, bilgiedinme@hsk.gov.tr, basinburosu@hsk.gov.tr, mevzuat@hsk.gov.tr, egitim@hsk.gov.tr, yargininetkinligi@hsk.gov.tr, cengiz.aydemir@hsk.gov.tr, alisan.tiryaki@hsk.gov.tr, cetin.arslan@hsk.gov.tr, sait.ozdemir@hsk.gov.tr, bulent.kufudur@hsk.gov.tr, hakan.yuksel@hsk.gov.tr" },
+        2: { aktif: true,  isim: "2. GRUP (Adalet Bak.)", konu: genelKonu, mesaj: genelMesaj, mailler: "adalet.bakanligi@hs01.kep.tr, akin.gurlek@adalet.gov.tr, abdullah.aydogdu@adalet.gov.tr, burak.ceyhan@adalet.gov.tr, can.tuncay@adalet.gov.tr, sedat.ayyildiz@adalet.gov.tr, ozelkalem@adalet.gov.tr, info@adalet.gov.tr" },
+        3: { aktif: true,  isim: "3. GRUP (Yargı/Danıştay)", konu: genelKonu, mesaj: genelMesaj, mailler: "yargitay.baskanligi@hs01.kep.tr, danistay.baskanligi@hs01.kep.tr, uhm@adalet.gov.tr, higm@adalet.gov.tr, sgb@adalet.gov.tr, tbb@barobirlik.org.tr" },
+        4: { aktif: false, isim: "4. GRUP (YENİ)", konu: genelKonu, mesaj: genelMesaj, mailler: "" },
+        5: { aktif: false, isim: "5. GRUP (YENİ)", konu: genelKonu, mesaj: genelMesaj, mailler: "" }
+    };
+
+    let mevcutAyarlar = JSON.parse(localStorage.getItem('bagimsizMailAyar')) || varsayilanAyarlar;
+    let oturumSayaci = 0;
+
+    function showScreen(id) {
+        document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function userLogin() {
+        const phoneInput = document.getElementById('phoneInput').value;
+        const termsInput = document.getElementById('terms').checked;
+
+        if (phoneInput.length === 4 && termsInput) {
+            butonlariOlustur(); 
+            showScreen('mailPanel');
+        } else { 
+            alert("Hata: Telefon 4 hane olmalı ve onay kutusunu işaretlemelisiniz."); 
+        }
+    }
+
+    function butonlariOlustur() {
+        const container = document.getElementById('dynamicButtonsContainer');
+        container.innerHTML = "";
+        
+        for (let i = 1; i <= 5; i++) {
+            let data = mevcutAyarlar[i];
+            if(data.aktif) {
+                container.innerHTML += `<button class="btn-outline" style="color:#fff;" onclick="sendMail(${i})">${data.isim}</button>`;
+            }
+        }
+        if(container.innerHTML === "") {
+            container.innerHTML = "<p style='font-size:12px; color:#aaa;'>Henüz aktif edilmiş bir mail grubu yok.</p>";
+        }
+    }
+
+    function sendMail(id) {
+        const data = mevcutAyarlar[id];
+        
+        oturumSayaci++;
+        if (oturumSayaci % 20 === 0) {
+            alert("DİKKAT: 20 Adet mail gönderdiniz!\n\nSpama düşmemesi için FARKLI BİR MAİL ADRESİ ile devam ediniz.");
+        }
+
+        const subject = encodeURIComponent(data.konu);
+        const body = encodeURIComponent(data.mesaj);
+        
+        const rawEmails = data.mailler.replace(/\s+/g, '').replace(/;/g, ',');
+        const bcc = rawEmails;
+
+        // Mailleri iOS için panoya kopyalama desteği
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(rawEmails).catch(err => console.log("Kopyalama izni yok"));
+        }
+
+        const isAndroid = /Android/i.test(navigator.userAgent);
+
+        if (isAndroid) {
+            window.location.href = `intent://mailto:?bcc=${bcc}&subject=${subject}&body=${body}#Intent;scheme=mailto;package=com.google.android.gm;end`;
+        } else {
+            const mailtoLink = `mailto:?bcc=${bcc}&subject=${subject}&body=${body}`;
+            const link = document.createElement('a');
+            link.href = mailtoLink;
+            link.target = "_blank"; 
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(() => { document.body.removeChild(link); }, 100);
+        }
+    }
+
+    function checkAdmin() {
+        if(document.getElementById('adminPass').value === "3401") {
+            adminFormlariniOlustur();
+            showScreen('adminData');
+        } else {
+            alert("Şifre Yanlış!");
+        }
+    }
+
+    function adminFormlariniOlustur() {
+        const container = document.getElementById('adminFormsContainer');
+        container.innerHTML = "";
+        
+        for (let i = 1; i <= 5; i++) {
+            let data = mevcutAyarlar[i];
+            let checkedAttr = data.aktif ? "checked" : "";
+            
+            container.innerHTML += `
+            <div class="admin-box">
+                <h4>
+                    Grup ${i}
+                    <label class="toggle-label">
+                        <input type="checkbox" id="grupAktif_${i}" ${checkedAttr}> Ekranda Göster
+                    </label>
+                </h4>
+                
+                <label>Buton Üzerindeki Yazı:</label>
+                <input type="text" id="grupIsim_${i}" value="${data.isim}">
+                
+                <label>Konu Başlığı:</label>
+                <input type="text" id="grupKonu_${i}" value="${data.konu}">
+                
+                <label>Mail Mesajı:</label>
+                <textarea id="grupMesaj_${i}">${data.mesaj}</textarea>
+                
+                <label>Mail Adresleri (Virgül ile ayrılmış):</label>
+                <textarea id="grupMailler_${i}" style="min-height:70px; color:#10b981;">${data.mailler}</textarea>
+            </div>
+            `;
+        }
+    }
+
+    function saveSettings() {
+        let yeniAyarlar = {};
+        for (let i = 1; i <= 5; i++) {
+            yeniAyarlar[i] = {
+                aktif: document.getElementById(`grupAktif_${i}`).checked,
+                isim: document.getElementById(`grupIsim_${i}`).value,
+                konu: document.getElementById(`grupKonu_${i}`).value,
+                mesaj: document.getElementById(`grupMesaj_${i}`).value,
+                mailler: document.getElementById(`grupMailler_${i}`).value
+            };
+        }
+        
+        localStorage.setItem('bagimsizMailAyar', JSON.stringify(yeniAyarlar));
+        mevcutAyarlar = yeniAyarlar;
+        alert("Ayarlar başarıyla kaydedildi!");
+        location.reload();
+    }
+    
+    function resetSettings() {
+        if(confirm("Tüm yönetici ayarları sıfırlanıp orijinal ayarlara dönülecek. Emin misiniz?")) {
+            localStorage.removeItem('bagimsizMailAyar');
+            alert("Sıfırlandı!");
+            location.reload();
+        }
+    }
+</script>
+</body>
+</html>
