@@ -1,1 +1,1 @@
-# AyrimsizCozumPlatformu
+index.html
